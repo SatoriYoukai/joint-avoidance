@@ -1,0 +1,1180 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools,enumitem}
+\usepackage[margin=27mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Siyuan Li},
+pdftitle={Joint avoidance over countable fibres and partition dimension}}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\pdim}{pdim}
+\DeclareMathOperator{\rank}{rank}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\N}{\mathbb N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\R}{\mathbb R}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\title{Joint avoidance over countable fibres\\and partition dimension}
+\author{Siyuan Li}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $q$ be a continuous map with countable fibres from a nonempty
+compact metric space of dimension $n<\infty$ to a Hausdorff space. We show
+that the image under $q$ of the zero set of a generic continuous
+real-valued function has dimension at most
+$n-1$. We also prove that the partition dimension of a closed
+continuous map of bounded finite multiplicity on a normal space
+equals the dimension of its domain. These results answer two
+questions of Krzempek. The common tool is a general position theorem
+in which each scalar function may depend on a different coordinate.
+We apply it to the extension of multiple Borsuk covers and give a
+four-dimensional example where the relevant tuples of neighbours
+admit no Lipschitz parametrisations of the required dimensions.
+\end{abstract}
+
+\section{Separately chosen functions}
+
+Suppose a point $x$ is described by coordinates $r_1(x),\ldots,r_m(x)$.
+We wish to perturb $m$ real functions to avoid a linear subspace
+of $\R^m$. Each perturbation can see only its own coordinate.
+Ordinary general position on the space of all $x$ does not give
+this restriction. We give a sufficient condition and use it to
+control the images of separating sets under maps with countable
+fibres.
+
+All maps are continuous. We use covering dimension.
+We write $C(M)$ for the continuous real functions on a compact
+space $M$, with the uniform norm. A generic property holds on
+a set containing a countable intersection of dense open sets.
+A countable set may be finite.
+
+\begin{theorem}[Joint avoidance]\label{thm:avoid}
+Let $L,Q,M_1,\ldots,M_m$ be compact metric spaces,
+$\dim L\le n$, $n\ge1$, and let $q:L\to Q$ have countable
+fibres. Suppose that the maps $r_j:L\to M_j$ are jointly
+injective and that, for every $j$,
+\[
+    r_j(x)=r_j(x')\quad\Longrightarrow\quad q(x)=q(x').
+\]
+Let $A$ be a real $(n+1)\times m$ matrix of rank $n+1$
+with no zero column. There is a dense open set of
+$(f_j)_{j=1}^m\in\prod_{j=1}^m C(M_j)$ such that
+\[
+    A\big(f_j(r_j(x))\big)_{j=1}^m\ne0\qquad\text{for every }x\in L ,
+\]
+where the argument of $A$ is a column vector.
+\end{theorem}
+
+We call $q$ a common quotient, taking $Q=q(L)$ if necessary.
+Each coordinate determines $q(x)$. The spaces $r_j(L)$ and $Q$
+have no dimension bound in the hypothesis. One can omit zero
+columns provided the remaining maps are still jointly injective.
+
+For example, on a compact bipartite graph
+$L\subset M_1\times M_2$ of dimension at most one, two scalar
+functions can generically avoid simultaneous zeros at the ends of
+every edge if the edges admit a common quotient with countable
+fibres determined by either end. This holds when the vertices have a
+closed equivalence relation with countable classes and the ends
+of each edge are equivalent. Use the quotient of the disjoint
+union of the vertex spaces and send each edge to its class.
+Each fibre lies in the square of a countable set. As usual,
+a Hausdorff continuous image of a compact metric space is
+metrizable. Indeed, the complements of the images of complements
+of finite unions of basic open sets give a countable base in
+the image.
+
+Two restrictions in the theorem have distinct roles.
+\begin{itemize}
+\item Without joint injectivity, let $q$ map $\{0,1\}^{\N}$
+onto $[0,1]^2$ by using the odd and even digits as two binary
+expansions. Each fibre has at most four points. Use $q$ as
+both coordinates, with $n=1$ and $A=I_2$. The map
+$x\mapsto x-(1/2,1/2)$ on the square has a stable zero. Indeed,
+for any sufficiently small perturbation $g$ of this map, the
+map $x\mapsto x-g(x)$ takes the square into itself and has a
+fixed point.
+\item Even when the coordinates are jointly injective, a bound of
+two on their individual fibre sizes does not suffice. The two-factor
+case of \cite[Theorem~1]{Cantor} gives a Cantor subset of a
+product of two compact metric spaces with this property. In each
+factor there are two disjoint compact sets and a family of continua
+meeting both. Any two closed sets meeting all the corresponding
+continua have product meeting the Cantor set. Choose a function in
+each factor strictly negative on one compact set and strictly
+positive on the other. Their zero sets still meet all the continua
+after a small perturbation. This use of the example was pointed
+out in \cite[Source and scope]{DavisTwo}.
+\end{itemize}
+
+Section~\ref{sec:core} proves the theorem by showing how failure
+of avoidance would force a single fibre to split indefinitely.
+Section~\ref{sec:partition} gives the partition and boundary
+results. Section~\ref{sec:extension} applies the theorem to
+neighbours in diameter graphs. Our starting points there were
+the perturbation through a map with fibres of size at most two
+and the graph lemma of \cite[Sections~1--2]{DavisTwo}, together
+with Kolpakov's use of continuous scores \cite[Sections~17--18]{Kolpakov}.
+The graph lemma in \cite{DavisTwo} bounds the degree on both
+sides and uses a common upper bound $k\ge2$ for the dimensions
+of the two vertex spaces. It does not assume a common quotient.
+
+\section{Joint avoidance over countable fibres}\label{sec:core}
+
+The main difficulty in Theorem~\ref{thm:avoid} is that a change in a
+single function changes its values at many configurations at once.
+We will show that if avoidance fails, we can force two configurations
+over the same point of $Q$ to differ in a coordinate of our choice.
+Keeping the choice of coordinate free will be essential when the
+fibres are infinite.
+
+\subsection{Dimension and perturbations}
+
+We work with compact metric spaces. We use Lebesgue covering
+dimension, which on these spaces agrees with small inductive
+dimension \cite{Engelking}. Thus $\dim\varnothing=-1$ and
+$\dim L\le n$ for $n\ge0$ if and only if $L$ has a countable open
+base with boundaries of dimension at most $n-1$. Here and below
+boundaries are relative to the space in question. A closed subspace
+inherits the bound, by restricting the base and using induction on
+the boundaries. When a base is first constructed without a
+countability restriction, one can take a countable subfamily that
+is still a base, by covering each member of a fixed countable base
+from inside and taking a countable subcover.
+
+\begin{lemma}\label{lem:dim}
+If $\pi:E\to B$ is continuous with at most countable fibres, then
+$\dim E\le\dim B$.
+\end{lemma}
+\begin{proof}
+Each fibre has a clopen base. At any of its points there are arbitrarily
+small radii different from all distances to points of that fibre.
+By compactness there are finite clopen partitions of arbitrarily
+small mesh, obtained by successively taking differences in a finite
+clopen cover.
+
+Induct on a finite upper bound $m$ for $\dim B$, starting with
+$m=-1$. At $b\in\pi(E)$ choose such a partition of the fibre.
+Put its pieces in open sets $G_j$ of arbitrarily small diameter
+in $E$ with pairwise disjoint closures. By compactness,
+$b$ has a neighbourhood $V$ from a dimension base of $B$ with
+$\pi^{-1}(\overline V)\subseteq\bigcup_j G_j$. Indeed the image
+of the complement of this union is compact and misses $b$.
+The sets $G_j\cap\pi^{-1}(V)$ have boundaries contained in
+$\pi^{-1}(\partial V)$, since the $G_j$ separate the pieces over
+$\overline V$. By induction these boundaries have dimension
+at most $m-1$. This gives the required base at all points of $E$.
+\end{proof}
+
+All function spaces below carry the uniform norm, with the maximum
+norm on finite products. Generic properties hold on a dense set
+by the Baire category theorem. We use Tietze extension
+for real functions on closed subsets, retaining the supremum norm
+of a perturbation. In particular, finitely many changes to the same
+function on pairwise disjoint compact sets may be made independently.
+
+We will often use the following elementary observation. Let $B$ be
+zero-dimensional and $C\subset B\times\R$ compact with at most
+countable vertical sections. Any continuous $f:B\to\R$ can be
+perturbed arbitrarily little so that its graph misses $C$.
+At each $b$ choose a constant strictly within the allowed error
+of $f(b)$ that misses the section at $b$. The same constant works
+on a neighbourhood by continuity and compactness. Pass to a finite
+clopen partition subordinate to these neighbourhoods and take the
+chosen constant on each part. Avoidance is open by compactness.
+
+\subsection{Configurations and the induction}
+
+We prove Theorem~\ref{thm:avoid} by induction on $n$. For $n\ge2$
+assume the theorem in dimension at most $n-1$. Fix $L,q$ as in
+the theorem and continuous maps $r_j:L\to M_j$ for a finite list
+of compact metric spaces $M_j$, such that each
+$r_j(x)$ determines $q(x)$. For now we need no joint injectivity
+of this list. Choose a countable open base $\mathcal V$ in $L$
+whose boundaries have dimension at most $n-1$. Only for $n=1$
+we make the temporary assumption
+\begin{equation}\label{eq:boundary}
+  r_j|_{\partial V}\text{ is injective for every }j
+                  \text{ and every }V\in\mathcal V .
+\end{equation}
+We remove this assumption at the end of the induction step.
+
+Let $L_1,\ldots,L_k$ be pairwise disjoint compact subsets of $L$,
+and let $P\subset\prod_{i=1}^k L_i$ be compact, with
+\[
+ q(x_1)=\dots=q(x_k)=:q_P(x)
+       \qquad (x=(x_1,\ldots,x_k)\in P).
+\]
+Each fibre of $q_P$ is at most countable, being contained in a
+finite power of a countable set. Take a finite list of columns
+indexed by $a$. Each has an argument map $s_a:P\to M_{j(a)}$ of
+the form
+\[
+                 s_a(x)=r_{j(a)}(x_i).
+\]
+We allow several representations of the same column by different
+positions $i$. We require every position to occur in at least one
+representation and the maps $(s_a)_a$ to be jointly injective.
+In particular, each $s_a(x)$ determines $q_P(x)$.
+
+Let $B$ be any real matrix of $n+1$ independent rows, with one
+column per argument map and no zero column. Give every column its
+own independent function $f_a\in C(M_{j(a)},\R)$, even when some
+argument maps coincide. We claim that the condition
+\begin{equation}\label{eq:config}
+             B\big(f_a(s_a(x))\big)_a\ne0\qquad(x\in P)
+\end{equation}
+is dense. It is open by compactness. Call any instance where it is
+not dense a \emph{failure}. Taking $k=1$, $P=L$ and the original
+argument maps in the theorem will give the desired assertion.
+
+\subsection{Splitting a specified position}
+
+Suppose we have a failure. Choose any position $i$. We construct
+a new failure in which $L_i$ is replaced by two disjoint compact
+subsets of itself. Each other position is replaced by one or two
+compact subsets of itself, disjoint in the latter case. All new
+configurations will have their common $q$-value in $q_P(P)$.
+
+\paragraph{Projecting the first $n$ equations.}
+By invertible row operations make all entries of the first row
+nonzero. Indeed the linear combinations of the rows having a zero
+in any specified column are given by a proper hyperplane in the
+coefficient space. Avoid the finite union of these hyperplanes
+and complete the chosen coefficients to a basis.
+Write the transformed left side of \eqref{eq:config} as
+$(H(x),J(x))\in\R^n\times\R$. Put
+\[
+ D=\{x\in P:H(x)=0\},\qquad D_i=\{x_i:x\in D\}.
+\]
+For a generic choice of the functions, $\dim D_i\le0$.
+
+Indeed, for each base boundary $T=\partial V$ we can generically
+exclude zeros of $H$ on $P_T=\{x\in P:x_i\in T\}$. If $n\ge2$,
+the projection $P_T\to T$ has at most countable fibres since
+$x_i$ determines $q_P(x)$. Thus $\dim P_T\le n-1$ by
+Lemma~\ref{lem:dim}. On $P_T$ the maps $s_a$ remain jointly
+injective and each determines the common value of $q_P$.
+The first $n$ rows are independent with no zero column. Apply
+the induction hypothesis to these rows on $P_T$.
+
+For $n=1$, choose a column $a$ represented at position $i$.
+Its argument ranges in the zero-dimensional compact set
+$r_{j(a)}(T)$ by \eqref{eq:boundary}. Fix all the other functions.
+The scalar equation $H(x)=0$ prescribes one forbidden value for
+$f_a(s_a(x))$ at each $x\in P_T$, continuously in $x$, since
+the coefficient of that column is nonzero. The graph of forbidden
+values is the compact image of $P_T$ under the pair consisting of
+$s_a$ and this prescribed value. Its vertical sections are at most
+countable since the argument determines $q_P(x)$. The observation
+after Lemma~\ref{lem:dim} and extension of the perturbation give
+the required dense open condition.
+
+Intersecting these conditions over the base, we can arrange
+$D_i\cap\partial V=\varnothing$ for every $V\in\mathcal V$.
+The restrictions of the base sets are then clopen in $D_i$,
+as claimed.
+
+\paragraph{When the common value determines the chosen position.}
+Consider the condition
+\begin{equation}\label{eq:collision}
+  x,x'\in D,\quad q_P(x)=q_P(x')\quad\Longrightarrow\quad x_i=x'_i .
+\end{equation}
+If it also held generically, we could approximate any given
+functions by ones satisfying \eqref{eq:collision} and $\dim D_i\le0$.
+The restriction $q:D_i\to q_P(D)$ would be a continuous bijection
+of a compact space onto a Hausdorff space, hence a homeomorphism.
+In particular $q_P(D)$ would be zero-dimensional.
+The compact set
+\[
+           \{(q_P(x),-J(x)):x\in D\}
+\]
+has at most countable vertical sections. Choose a continuous
+$h:q_P(D)\to\R$ arbitrarily close to zero whose graph misses it,
+and extend $h$ to $Q$. The case $D=\varnothing$ needs no change.
+
+By full row rank take a constant vector $c$ sent by the transformed
+matrix to $(0,\ldots,0,1)$. Add to each $f_a$ the change prescribed by
+\[
+           \Delta f_a(s_a(x))=c_a h(q_P(x))\qquad(x\in P).
+\]
+This is well-defined and continuous on $s_a(P)$, since $s_a(x)$
+determines $q_P(x)$ and $P\to s_a(P)$ is a quotient map.
+Extend the changes without increasing their norms. They preserve
+$H$ and make the last row nonzero on $D$. This would prove density
+in \eqref{eq:config}, contrary to failure.
+
+\paragraph{A compact set of pairs.}
+To test \eqref{eq:collision}, take pairs $x,x'\in P$ with common
+$q_P$-value. For each position $j$ prescribe either $x_j=x'_j$
+or that $x_j,x'_j$ lie in specified disjoint closed balls, with
+the latter choice required at $i$. Likewise for each $a$ prescribe
+equality of $s_a(x),s_a(x')$ or membership in specified disjoint
+closed balls of their target space. Countably many choices suffice,
+using centres in countable dense sets and rational radii.
+Each prescription defines a compact set of pairs. The requirement
+that $H(x),H(x')$ never vanish simultaneously there is open.
+If all these requirements were dense, \eqref{eq:collision} would
+hold generically. Fix a prescription for which density fails.
+
+\paragraph{A new failure.}
+Combine each such pair into a single tuple, retaining one position
+for each prescribed equality of positions and two for each prescribed
+separation. Take as its new compact sets the respective coordinate
+images. This gives a compact configuration space $P'$ in disjoint
+subsets of the old positions, with two subsets at $i$. Its tuples
+determine both $x$ and $x'$.
+
+For each old column keep one common column when the two arguments
+are prescribed equal. Otherwise use two columns with independent
+functions, one evaluated on each of the two disjoint compact images.
+These new argument maps determine the old arguments for both
+configurations and hence the entire new tuple. Every new position
+still occurs in a representation. In particular, when a column is
+shared, it retains the representations from both copies, even if
+one of its representing positions has split.
+
+Use just the following $n+1$ rows on the new columns, with the
+coefficients inherited from the two copies,
+\[
+                       H(x),\qquad H_1(x').
+\]
+The $n$ rows in the first block are still independent. Since
+$x_i\ne x'_i$ and the old argument maps were jointly injective,
+at least one column has split. Its second copy has a nonzero
+coefficient in $H_1(x')$ and is absent from the first block.
+Thus the new rows are independent. Every column occurs with
+nonzero coefficient in $H_1(x)$ or $H_1(x')$.
+
+If avoidance for these rows were dense, start with identical copies
+of each old function and perturb independently on the new columns.
+The two changes for any split column can be combined on its disjoint
+compact argument images and extended to a single change of the old
+function, as small as desired. This would already exclude a common
+zero of $H(x),H(x')$ on the chosen compact set of pairs, contradicting
+our choice. The new instance is therefore a failure.
+
+\paragraph{Why splitting must stop.}
+Place the initial positions in a queue. At each step choose its
+first position for the required split. Replace every unsplit
+position by its sole successor in the same place. Remove all split
+positions and append their two successors each at the end. Each
+waiting position, followed through any single successors, must
+split after at most as many steps as its present place in the queue.
+Consequently every infinite line of descent has infinitely many
+splits.
+
+If we began with a failure, we could continue indefinitely. The
+common-value images of the successive configuration spaces form a
+decreasing sequence of nonempty compact sets in $Q$. Fix a point
+$b$ in their intersection. Every position at every stage meets
+$q^{-1}(b)$. Starting from one initial position, follow its successors,
+using the successive bits of an arbitrary infinite binary sequence
+at the splits. The nested compact sets along this path have a common
+point in $q^{-1}(b)$. Different binary sequences give disjoint
+intersections at their first different choice. This makes the fibre
+uncountable, a contradiction. We have proved \eqref{eq:config}
+under the stated base assumption.
+
+\subsection{The base in dimension one}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:avoid}]
+When $n=1$, first use the preceding argument with the single map
+$\mathrm{id}_L$. Condition \eqref{eq:boundary} is then automatic.
+For two disjoint closed balls $L_1,L_2$ use the compact configuration
+space
+\[
+        \{(x_1,x_2)\in L_1\times L_2:q(x_1)=q(x_2)\}
+\]
+with the two coordinate arguments and the identity matrix of order
+two. Starting with two copies of a single $w\in C(L,\R)$, combine
+the resulting perturbations on the two balls and extend.
+Over countably many ball pairs covering all distinct pairs of
+points this gives a generic $w$ with at most one zero in every
+fibre of $q$. We can also require $\dim w^{-1}(0)\le0$, by
+avoiding zero on all the zero-dimensional boundaries of an
+ordinary dimension base.
+
+For every pair $U,V$ of members of a countable metric base with
+$\overline U\subseteq V$, choose such a $w$ strictly negative on
+$\overline U$ and strictly positive on $L\setminus V$. These sign
+requirements describe a nonempty open condition. The resulting
+sets $\{w<0\}$ form a countable base. Each boundary is a closed
+subset of the corresponding zero set and $q$ is injective there.
+Thus every $r_j$ is injective on each boundary, proving
+\eqref{eq:boundary} simultaneously for all the original maps.
+
+We can now use \eqref{eq:config} with a single position for the
+original maps when $n=1$. For $n\ge2$ the same argument with
+one position needed only the induction hypothesis, with no extra
+condition on the base. This proves the theorem in every dimension.
+\end{proof}
+
+\begin{theorem}[Slicing]\label{thm:slice}
+Let $\dim L\le n$, $n\ge1$, and let $r:L\to M$ be continuous
+with at most countable fibres. For each $v\in C(L,\R)$ a generic
+$f\in C(M,\R)$ satisfies
+\[
+         \dim\{x\in L:f(r(x))=v(x)\}\le n-1 .
+\]
+The conclusion is ensured by avoiding the equality on a countable
+family of compact subsets of $L$ depending only on $L,r,n$.
+For each of these compact sets avoidance is open and dense for
+every fixed $v$.
+\end{theorem}
+\begin{proof}
+For $n=1$ take the base just constructed with $q=r$. On each
+boundary $T$ the map $r$ is a homeomorphism onto its
+zero-dimensional image. Perturb $f$ there to miss the function
+$v\circ(r|_T)^{-1}$ and extend the change. The boundaries are
+the required compact tests.
+
+For $n\ge2$ choose a dimension base and use the tests given by
+induction for $r$ on each boundary. The equality set then meets
+each boundary in dimension at most $n-2$. Restricting the base
+to the equality set proves the conclusion, just as in dimension
+one where it misses every boundary.
+\end{proof}
+
+The tests also work when $v$ depends continuously, in the uniform
+norm, on other independent variables. Each test stays open in the
+product and is dense by perturbing $f$ with all other variables held
+fixed. For Baire parameter products their intersection is dense.
+
+\section{Partition dimension and images of boundaries}\label{sec:partition}
+
+We use normal spaces in the Hausdorff sense. For a closed map
+$q:X\to Y$ with $X$ normal and nonempty, Krzempek
+\cite[Definition~1.2]{K02} defines $\pdim q\le n$ as follows.
+Given $n+1$ open covers $(U_i,V_i)$ of $X$ by two sets each,
+there must be closed covers $(F_i,G_i)$ with
+\[
+ F_i\subset U_i,\qquad G_i\subset V_i,\qquad
+ \bigcap_{i=1}^{n+1}q(F_i\cap G_i)=\varnothing .
+\]
+The last test allows different witnesses in the same fibre.
+We set $\pdim q=-1$ for an empty domain and $\pdim q=\infty$
+if no finite $n$ works.
+For the identity map this definition gives covering dimension
+by the Eilenberg--Otto theorem \cite[Proposition~2.1]{K02}.
+In particular $\dim X\le\pdim q$. Another account of this
+definition and bound appears in \cite[Section~4]{G25}.
+
+Krzempek asked whether equality holds for every closed map
+of bounded finite multiplicity on a metric space
+\cite[Question~8.3]{K02}. The paper already gives equality for
+exactly $k$ points per fibre and for at most two points per fibre
+in the metric case \cite[Corollary~2.6 and Section~8]{K02}.
+Question~8.4 in the same paper asks whether, on an $n$-dimensional
+compact metric domain with a uniform finite bound on multiplicity,
+there is a base of open sets $U$ with $\dim q(\partial U)\le n-1$.
+
+The distinction between the two sides of the map is important.
+For instance, the boundary image multiplicity bound in
+\cite[Lemma~2.3]{K04} uses the dimensions of specified subsets of
+the target. Here we need bounds in terms of the domain even when
+the map raises dimension. The covering dimension of a map, denoted
+by $\operatorname{cdim}$ in \cite{K02,K04} and discussed in
+\cite[Theorems~64--65]{B08}, is a different invariant.
+
+\begin{theorem}\label{thm:pdim}
+For nonempty $X$ and Hausdorff target, the equality
+$\pdim q=\dim X$ holds in each of the following cases.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $X$ is compact metric and $q$ has countable fibres.
+\item $X$ is normal and $q$ is a closed map with at most $b$
+points in every fibre for some positive integer $b$.
+\end{enumerate}
+\end{theorem}
+
+In part~\textup{(b)} the image is automatically Hausdorff even if
+the original target is not. Indeed each fibre is closed in $X$.
+Separate two distinct fibres by disjoint open sets $W_1,W_2$.
+Then $q(X)\setminus q(X\setminus W_i)$ are disjoint open
+neighbourhoods of the corresponding image points. Restricting
+the target to $q(X)$ leaves the partition test unchanged.
+
+\begin{proof}[Proof of \textup{(a)}]
+Take $Y=q(X)$. Write $n=\dim X$. The lower bound settles the
+infinite-dimensional case. For $n=0$ use a clopen refinement
+of each cover. For $1\le n<\infty$ form the compact space
+\[
+ P=\{(x_1,\ldots,x_{n+1})\in X^{n+1}:
+                  q(x_1)=\cdots=q(x_{n+1})\}.
+\]
+Projection to the first coordinate has countable fibres, so
+$\dim P\le n$ by Lemma~\ref{lem:dim}. Use all the coordinate
+projections in Theorem~\ref{thm:avoid}, the common value as
+quotient and $I_{n+1}$ as matrix.
+
+For each given pair $(U_i,V_i)$ choose a real function on $X$
+equal to $1$ on $X\setminus U_i$ and $-1$ on $X\setminus V_i$.
+By joint avoidance we can perturb the functions to $w_i$, keeping
+these signs strict, with no common zero on $P$ when evaluated in
+the respective coordinates. Take $F_i=\{w_i\le0\}$ and
+$G_i=\{w_i\ge0\}$. A point in all the images of the overlaps
+would give precisely such a zero.
+\end{proof}
+
+The following reduction keeps the multiplicity bound while
+retaining the functions needed for one partition test. It also
+avoids any separability assumption on $X$.
+
+\begin{lemma}\label{lem:factor}
+Let $q:X\to Y$ be a closed surjection from a normal space onto a
+Hausdorff space, $\dim X\le n<\infty$, with at most $b$ points per fibre.
+For any finite list of functions $X\to[0,1]$ there are compact
+metric spaces $X',Y'$, maps $e:X\to X'$, $d:Y\to Y'$ with
+dense images, and a surjection $q':X'\to Y'$ satisfying
+\[
+ q'e=dq,\qquad \dim X'\le n,\qquad
+ \#(q')^{-1}(y')\le b\quad(y'\in Y').
+\]
+Every listed function factors through $e$.
+\end{lemma}
+
+\begin{proof}
+The space $Y$ is normal. For disjoint closed sets in $Y$, separate
+their preimages by disjoint open sets in $X$. For each such open
+set $W$ take $Y\setminus q(X\setminus W)$.
+
+Build two increasing sequences of finite lists of $[0,1]$-valued
+functions, starting with the specified list on $X$ and an empty
+list on $Y$. At step $j\ge1$ let $a_j:X\to[0,1]^{m_j}$ evaluate
+the current list on $X$. Cover the cube by finitely many relatively
+closed boxes of sup-norm diameter below $1/j$ whose relative
+interiors still cover. Make the following additions.
+\begin{enumerate}
+\item Pull the interiors back by $a_j$ and take a finite open
+refinement of multiplicity at most $n+1$, using $\dim X\le n$.
+Add the functions of a finite partition of unity subordinate to
+this refinement to the list on $X$. Such partitions for finite
+open covers follow by closed shrinking and Urysohn's lemma.
+\item For every choice of $b+1$ pairwise disjoint boxes
+$B_1,\ldots,B_{b+1}$, the closed sets $q(a_j^{-1}(B_i))$
+have empty intersection by the fibre bound. On $Y$ add a
+partition of unity $(v_i)_{i=1}^{b+1}$ subordinate to their
+complements. In particular $v_i$ vanishes on $q(a_j^{-1}(B_i))$.
+\item Include in the next list on $X$ the pullbacks by $q$ of
+all functions now listed on $Y$.
+\end{enumerate}
+
+Take $e,d$ to be the evaluation maps for the unions of the lists,
+and take $X',Y'$ to be the closures of their images in the
+respective countable cubes. By the last step, a coordinate
+projection induces $q'$ on $X'$. Its image is $Y'$ by compactness
+and density. For fixed $j$, the partition in the first step still
+sums to one on $X'$ and at most $n+1$ terms are positive at any
+point. These are closed conditions. Each positive set projects in
+the $a_j$ coordinates into the corresponding closed box by
+density. Thus the positive sets form open covers of multiplicity
+at most $n+1$ with mesh tending to zero in any compatible product
+metric. Indeed every fixed finite set of coordinates eventually
+appears in $a_j$. By the Lebesgue number lemma this proves the
+dimension bound.
+
+Suppose $b+1$ distinct points of $X'$ have the same $q'$-image.
+They are separated by a positive distance in some fixed finite
+set of coordinates. For large $j$ their projections therefore
+belong to the relative interiors of pairwise disjoint boxes
+$B_i$ of step $j$. Approximating the $i$th point by points of
+$e(X)$ with projections still in $B_i$ shows that the $v_i$
+coordinate of the common image vanishes. All $b+1$ coordinates
+would vanish, despite their sum being one.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:pdim}\textup{(b)}]
+Replace $Y$ by $q(X)$ and take $n=\dim X<\infty$, since the
+infinite-dimensional case again follows from the lower bound.
+Given the open covers, choose $t_i:X\to[0,1]$ equal to zero off
+$U_i$ and one off $V_i$. Start Lemma~\ref{lem:factor} with the
+$t_i$, and let $t'_i$ be the resulting coordinates on $X'$.
+Apply part~\textup{(a)} to $q'$ and the open covers
+$(\{t'_i>0\},\{t'_i<1\})$. If $\dim X'<n$, use the partition test
+on the first $\dim X'+1$ pairs and shrink the others by normality.
+Pull the closed shrinkings back by $e$.
+If the images of the overlaps met at $y$, their counterparts
+on $X'$ would meet after applying $q'$ at $d(y)$, which is
+impossible.
+\end{proof}
+
+For a metric space $X=\bigcup_{j=1}^{\infty}X_j$ with each
+$X_j$ closed and $q$ as in part~\textup{(b)}, it follows that
+$\pdim q=\sup_j\pdim(q|_{X_j})$. Apply the same equality to
+each closed restriction and use the countable closed sum theorem
+for covering dimension. With two sets this answers the bounded
+finite multiplicity case of \cite[Question~8.2]{K02}. The question
+for arbitrary closed maps is outside this argument.
+
+\subsection{A bound for each multiplicity}
+
+\begin{theorem}\label{thm:boundary}
+Let $n$ be a nonnegative integer and let $q:X\to Y$ have countable
+fibres, where $X$ is compact metric, $\dim X\le n$ and $Y$ is
+Hausdorff. For generic $w\in C(X)$,
+write $D=w^{-1}(0)$. Then
+\[
+   \dim\{y\in q(X):\#(D\cap q^{-1}(y))\ge k\}
+       \le n-k \qquad (1\le k\le n+1).
+\]
+In particular $\dim q(D)\le n-1$ and each fibre meets $D$ in
+at most $n$ points. The space $X$ has a countable base of open
+sets $U$ with $\dim q(\partial U)\le n-1$.
+\end{theorem}
+
+\begin{proof}
+Replace $Y$ by the compact metric space $q(X)$. If $n=0$, a
+generic $w$ avoids zero on $X$, and a clopen base suffices.
+Suppose $n\ge1$. Fix $k$ pairwise disjoint closed sets
+$L_1,\ldots,L_k$ in $X$ and form
+\[
+ P=\{(x_1,\ldots,x_k)\in\textstyle\prod_i L_i:
+                     q(x_1)=\cdots=q(x_k)\}.
+\]
+Write $q_P$ for their common value. Again $\dim P\le n$ by
+projection to $L_1$. Put $a=n+1-k$. On $P$ use the $k$
+coordinate projections and $a$ copies of $q_P$ as the $n+1$
+maps in Theorem~\ref{thm:avoid}, with matrix $I_{n+1}$.
+The perturbations on the $L_i$ can be made by a single
+perturbation on $X$, by disjointness and Tietze extension.
+Thus for a dense open set of $(w,h)\in C(X)\times C(Y,\R^a)$,
+\[
+ \big(w(x_1),\ldots,w(x_k),h(q_P(x_1,\ldots,x_k))\big)\ne0
+              \qquad ((x_1,\ldots,x_k)\in P).
+\]
+For $a=0$ omit the last entry. In this case the compact set
+\[
+ Z=\bigcap_{i=1}^k q(D\cap L_i)
+\]
+is then empty for generic $w$.
+
+For $a>0$ take a countable base of nonempty open sets in the
+separable space $C(Y,\R^a)$. For each base member restrict the
+dense open condition above to that member in the second factor
+and project to the first. Every such projection is open and dense.
+On their intersection the maps $h$ avoiding zero on $Z$ are dense.
+By extension, maps $Z\to\R^a$ avoiding zero are dense as well.
+This implies $\dim Z\le a-1$. Indeed for any $a$ binary open
+covers of $Z$ choose functions having the prescribed opposite
+signs on the two complements as in the proof of
+Theorem~\ref{thm:pdim}\textup{(a)}. Perturb to avoid a common
+zero and take closed sign sets. The identity-map criterion
+above gives the dimension bound.
+
+Use a countable family of closed neighbourhoods such that any
+finite set of distinct points lies in the interiors of pairwise
+disjoint members, for instance closed balls with rational radii
+and centres in a countable dense set. Intersect the generic
+conditions over all such choices and $k$. The set of values with
+at least $k$ distinct zeros in the fibre is the countable union
+of the corresponding compact sets $Z$. The countable closed sum
+theorem for metric spaces gives the claim.
+
+Finally, for each pair from a countable open base with
+$\overline V\subset W$, choose a function $w$ as above strictly
+negative on $\overline V$ and strictly positive off $W$. This is
+possible since the sign restrictions define a nonempty open set.
+The sets $U=\{w<0\}$ so obtained form a base, and
+$q(\partial U)$ is a compact subset of $q(D)$.
+\end{proof}
+
+Theorem~\ref{thm:pdim}\textup{(b)} answers Question~8.3 and
+Theorem~\ref{thm:boundary} answers Question~8.4. The latter
+bounds the image of the boundary itself. Bounding the dimension of
+its saturated preimage $q^{-1}q(\partial U)$ alone would leave
+open the possibility of a dimension increase under $q$.
+
+\begin{corollary}\label{cor:sigma}
+Let $X$ be a nonempty $\sigma$-compact metric space and $Y$ a
+metric space. Let $q:X\to Y$ have countable fibres. If
+$\dim X\le n<\infty$, the conclusions of Theorem~\ref{thm:boundary}
+hold with $C(X)$ replaced by the bounded continuous functions
+in the uniform norm. For closed $q$ we have $\pdim q=\dim X$
+without any finiteness assumption on $\dim X$.
+\end{corollary}
+
+\begin{proof}
+Take increasing compact sets $K_j$ covering $X$. Each dense open
+test on functions on $K_j$, or on finite lists of such functions,
+pulls back by restriction to a dense open test on bounded
+continuous functions on $X$, by norm-preserving extension.
+These function spaces are complete. For the multiplicity bound use
+Theorem~\ref{thm:boundary} on each restriction $q|_{K_j}$.
+Any finite set of witnesses is contained in one $K_j$, so the
+exceptional sets are countable unions of the compact sets used
+in that proof. The same argument applies to boundary images
+by intersecting each boundary with the $K_j$. For the base,
+require a uniform margin in the sign conditions, available by
+normality, and use that $X$ is separable.
+
+For the partition assertion with $\dim X=n<\infty$, impose on
+each $K_j$ the dense open condition of no common zero in the
+$(n+1)$-fold fibre product, as in
+Theorem~\ref{thm:pdim}\textup{(a)}. For $n=0$ use ordinary
+avoidance on each zero-dimensional compact set. The resulting
+functions give the required closed shrinkings since a violation
+would again have finitely many witnesses. The lower bound covers
+the remaining case.
+\end{proof}
+
+\section{Extending a multiple cover across an open set}\label{sec:extension}
+
+We use the score method of Kolpakov \cite[Secs.~17--18]{Kolpakov}.
+The issue is to control ties at several neighbours of a single point.
+Here the dimension estimate is imposed on the \emph{individual}
+neighbours. To pass from there to tuples we use a common map on
+each of countably many compact families. These maps can differ
+from family to family.
+
+Let $X\subset\R^d$ be compact of diameter at most one. Write
+$N(x)=\{y\in X:|x-y|=1\}$ and call $|N(x)|$ the degree of $x$.
+A strict $s$-fold cover by $m$ sets is an indexed family of $m$
+compact sets of diameter less than one such that every point
+belongs to at least $s$ of them. Empty sets and repetitions are
+allowed. The distance threshold stays fixed on subsets of $X$.
+
+Let $U\subseteq X$ be relatively open with no pair at distance
+one, and put $K=X\setminus U$. For $k\ge1$ write
+\[
+ E_k=\bigcup_{\substack{x\in U\\ |N(x)|\ge k}} N(x).
+\]
+For $2\le\ell\le k$, let $S_{k,\ell}$ consist of the ordered
+tuples of $\ell$ distinct points of $K$ which are all neighbours
+of some $x\in U$ with $|N(x)|\ge k$. The additional $k-\ell$
+neighbours, when required, are witnesses only.
+
+\begin{theorem}\label{thm:extend}
+Let $d\ge4$ and $1\le p\le d$ be integers. Suppose every point of $U$ has
+degree at most $p$. Assume the following conditions.
+\begin{enumerate}
+\item For $3\le k\le p$, the set $E_k$ is covered by countably
+many compact sets of dimension at most $d-k$.
+\item For $2\le k\le\min\{p,d-1\}$ and
+$2\le\ell\le\min\{k,d-k+1\}$, the set $S_{k,\ell}$ is covered
+by countably many compact subfamilies $P$. Each $P$ admits a
+continuous map $q:P\to Q$ to a compact metric space, with at
+most countable fibres, satisfying
+\begin{equation}\label{eq:local}
+   y_j=y'_j\ \Longrightarrow\ q(y)=q(y')
+     \qquad (y,y'\in P,\ 1\le j\le\ell).
+\end{equation}
+\end{enumerate}
+For any integers $s\ge1$ and $m\ge(p+1)s+d-p$, the existence
+of a strict $s$-fold cover of $K$ by $m$ sets implies the
+existence of such a cover of $X$. In particular $m=(d+1)s$
+suffices whenever $K$ admits such a cover.
+\end{theorem}
+
+We allow a change of the old classes on $K$. The point of
+\eqref{eq:local} is that even one coordinate determines a common
+value, but there can be infinitely many tuples with that value.
+
+\subsection{The two automatic dimension bounds}
+
+We give the endpoint argument explicitly, following the geometric
+idea in \cite[Sec.~3]{DavisTwo}. In the present setting a point
+of $U$ can have more than two neighbours.
+
+\begin{lemma}\label{lem:endpoints}
+Assume that every point of $U$ has degree at most $p$ as in
+Theorem~\ref{thm:extend}.
+For $k=1,2$, the set $E_k$ is covered by countably many compact
+subsets of dimension at most $d-k$.
+\end{lemma}
+
+\begin{proof}
+We use two elementary bounds on $S^m$. A compact subset has
+dimension at most $m$, and one with empty interior has dimension
+at most $m-1$. To see this, start with the finite sphere $S^0$.
+For the induction step use a finite atlas and open balls with
+closure in one coordinate chart, with centres in a countable dense
+set. Their boundary spheres give the first bound by induction.
+For a closed set with empty interior we may choose a dense set of
+radii at each centre for which the intersection with the boundary
+sphere has empty relative interior. Indeed, take a countable base
+of angular patches on $S^{m-1}$. For each fixed nonempty patch,
+the radii for which the whole patch at that radius belongs to the
+closed set form a relatively closed set with empty interior among
+the allowed positive radii. An interval of such radii would give
+an open sector. Baire's theorem gives the claimed dense set, from
+which countably many radii suffice. Restrict the resulting base to
+the closed set and apply induction on the boundary spheres.
+
+If there is no unit pair the result is immediate. Otherwise choose
+two distinct points $a,b\in X$ and put $c=(a+b)/2$. Every point
+$u$ within unit distance of both satisfies
+\[
+               |u-c|^2\le1-|a-b|^2/4<1 .
+\]
+Radial projection from $c$ is defined and injective on all endpoints
+of unit pairs. Indeed $c$ has distance less than one from every
+point of $X$. A point strictly between $c$ and another point of
+$X$ also has distance less than one from all of $X$ by convexity.
+The same argument holds after adding any one point compatible with
+$X$, that is, at distance at most one from every point of $X$.
+
+For $y\in E_2$ choose $x\in U$ and $z\ne y$ with $y,z\in N(x)$.
+On the unit sphere about $x$, any point $w$ in the interior of
+the shorter arc from $y$ to $z$ satisfies
+\[
+ w-x=\alpha(y-x)+\beta(z-x),\qquad
+ \alpha,\beta>0,\qquad \alpha+\beta>1 .
+\]
+Indeed the two directions form an angle in $(0,\pi)$, and a
+strict convex combination of them has norm less than one.
+For $u\in X\setminus\{x\}$ the diameter inequalities at $y,z$
+give
+\[
+ (w-x)\cdot(u-x)\ge(\alpha+\beta)|u-x|^2/2>|u-x|^2/2 .
+\]
+Thus $w$ is compatible with $X$ and $|w-x|=1$.
+Only finitely many such $w$ can belong to $X$ by the degree bound
+at $x$. Taking others arbitrarily close to $y$ and applying radial
+injectivity to $X\cup\{w\}$ shows that the projected $E_2$ has
+empty interior on $S^{d-1}$.
+
+Both $E_1$ and $E_2$ are countable unions of compact sets. Exhaust
+$U$ by compact sets and, for two neighbours, require their separation
+to be at least $1/j$ for successive positive integers $j$. Project
+the resulting compact witness sets onto the first neighbour.
+On each compact piece radial projection is a homeomorphism onto
+its image. The two bounds on $S^{d-1}$ now give the result.
+\end{proof}
+
+\subsection{Avoiding excess ties}
+
+\begin{proof}[Proof of Theorem~\ref{thm:extend}]
+If $K$ is empty then $X=U$ is compact with no unit pair and we
+may repeat $X$ itself. Otherwise, start from a strict $s$-fold
+cover $A_1,\ldots,A_m$ of $K$ with $A_j\subseteq K$.
+Use initial continuous scores $-\operatorname{dist}(y,A_j)$ on
+$K$, with score $-2$ for an empty class. For perturbed scores
+$g_j$ let $g_{(s)}$ denote their $s$-th largest value and put
+\[
+ K_j=\{y\in K:g_j(y)\ge g_{(s)}(y)\},\qquad
+ t_y=\#\{j:g_j(y)=g_{(s)}(y)\}.
+\]
+These classes are compact by continuity of the order statistic.
+They cover $K$ at least $s$ times, and each $y$ belongs to at
+most $s+t_y-1$ classes. Originally the threshold is zero at
+every point. Under a perturbation of size less than $\delta<1$,
+each winner had original score greater than $-2\delta$.
+Thus empty classes stay empty and the others are contained in the
+closed $2\delta$-neighbourhoods of their original classes. For
+small enough $\delta$ these still have diameter less than one.
+
+Generically in $C(K,\R)^m$, every $x\in U$ of degree $k\ge1$
+satisfies
+\begin{equation}\label{eq:ties}
+            \sum_{y\in N(x)}(t_y-1)\le d-k .
+\end{equation}
+A violation supplies $d-k+1$ score differences that vanish.
+At each neighbour take the differences of the scores tied at
+the threshold from one fixed reference score among them, and
+select a total of $d-k+1$ of these differences. Let $\ell$ be
+the number of neighbours used by the selection. Then
+$1\le\ell\le\min\{k,d-k+1\}$. For any prescribed selection we
+will exclude the simultaneous equalities, even when the common
+scores are away from the threshold.
+
+\paragraph{One position.}
+For $\ell=1$, cover $E_k$ by the compact pieces of the first
+hypothesis or Lemma~\ref{lem:endpoints}, intersected with $K$.
+On each piece the $d-k+1$ differences can be modified independently
+by leaving the reference score fixed and extending changes of the
+other scores. If $d-k\ge1$, apply Theorem~\ref{thm:avoid} on the
+piece with the identity matrix and all maps, including $q$, the
+identity. For $k=d$ a single difference can avoid zero on a
+zero-dimensional compact set by the clopen partition argument.
+This gives dense open conditions in the original score space.
+
+\paragraph{Several positions.}
+Now $\ell\ge2$, so $k\le d-1$. Take a compact family $P$ from
+the second hypothesis, and restrict its first coordinate to one of
+the compact pieces covering $E_k$. Further restrict the $\ell$
+coordinates to pairwise disjoint closed balls, using countably
+many choices covering all distinct tuples. Denote any such compact
+restriction by $P'$. The first projection on $P'$ has at most
+countable fibres by \eqref{eq:local} and the fibre assumption on $q$.
+Lemma~\ref{lem:dim} therefore gives $\dim P'\le d-k$.
+
+Apply Theorem~\ref{thm:avoid} to $P'$ with $n=d-k$ and the
+identity matrix of order $d-k+1$. For each selected difference
+use the coordinate projection of the position at which it is
+evaluated as its argument map, with target $K$. Each determines
+$q|_{P'}$ and the projections together determine the whole
+tuple, since every one of the $\ell$ positions occurs.
+The theorem allows independent changes to all the difference
+functions. To realise these changes in the original scores,
+keep the reference score at each position fixed and change the
+other selected scores on that coordinate image. Within a position
+each such score is used just once. Across positions even the same
+score can have different changes, since the images lie in disjoint
+compact sets. Extend each change to $K$ without increasing its
+norm. This proves density. Openness follows from compactness of
+$P'$.
+
+There are only countably many restrictions and choices of indices.
+By Baire we can impose them all within the required perturbation
+size, proving \eqref{eq:ties}.
+
+\paragraph{Adding the open set.}
+At a point $x\in U$ of degree $k\ge1$ the number of labels
+meeting $N(x)$ is at most
+\[
+  ks+\sum_{y\in N(x)}(t_y-1)
+       \le ks+d-k\le ps+d-p\le m-s .
+\]
+For degree zero every label is available. Thus the relatively open
+sets
+\[
+             O_j=\{x\in X:N(x)\cap K_j=\varnothing\}
+\]
+cover $U$ at least $s$ times. They are open because each complement
+is a projection of a compact set of unit pairs. They also cover $K$
+at least $s$ times since $K_j\subseteq O_j$.
+
+Choose closed sets $F_j\subseteq O_j$ still covering $X$ at
+least $s$ times. Indeed each point has a neighbourhood whose
+closure lies in $s$ of the $O_j$. Take a finite subcover and
+allocate each closure to its chosen labels. Thicken each nonempty
+$K_j$ slightly to a closed neighbourhood $G_j$ in $X$ such that
+$\operatorname{diam}G_j<1$ and $F_j\times G_j$ contains no unit
+pair. This is possible by compactness, since it holds before
+thickening. For empty $K_j$ use $G_j=\varnothing$. The set
+\[
+          M=\{x\in X:\#\{j:x\in\operatorname{int}_X G_j\}<s\}
+\]
+is compact and contained in $U$. Now take
+$G_j\cup(M\cap F_j)$ for each $j$. These compact sets cover
+$X$ at least $s$ times and have no unit pairs, using the
+independence of $U$ for pairs in $M$. Compactness makes each
+diameter strictly less than one.
+\end{proof}
+
+\subsection{Restrictions and the four-dimensional case}
+
+The hypotheses on a patch $U$ persist when $X$ is replaced by a
+compact subset $X'$ and $U$ by $U\cap X'$, with degrees now
+computed in $X'$. Indeed, the new endpoint and tuple sets are
+subsets of the old ones. To obtain compact \emph{subfamilies}
+of the new tuple sets, exhaust $U\cap X'$ by compact sets and
+require $k$ witnesses in $X'$ at pairwise distances at least $1/j$
+from one another, all at unit distance from the same centre in
+the exhaustion. Project onto the first $\ell$ witnesses and
+intersect the resulting compact sets with the old families.
+Their maps restrict as required. The same construction with a
+single projected coordinate works for the endpoint sets.
+
+Consequently, if finitely many such patches cover $X$, delete
+them successively and apply Theorem~\ref{thm:extend} in reverse
+order, starting with $m$ empty classes on the empty set. Each
+remainder is compact. This gives a strict $s$-fold cover of $X$
+for $m=(d+1)s$, or for $m=(p+1)s+d-p$ if the patches share a
+degree bound $p$.
+
+In dimension four the only cases in the second hypothesis are
+$(k,\ell)=(2,2)$ and $(3,2)$. Call two distinct neighbours of
+one point of $U$ \emph{partners}. It suffices to check
+\eqref{eq:local} on compact families covering all ordered partner
+pairs. For $(3,2)$ intersect those families with the compact
+exhaustion using three witnesses just described.
+The remaining endpoint conditions concern $E_3$ in dimension
+at most one and $E_4$ in dimension zero. Both disappear for
+$p\le2$. In particular, for $s=1$ the resulting bound is five
+for every $1\le p\le4$.
+
+If at each degree-four centre in $U$ the four vectors to its
+neighbours are linearly independent, $E_4$ is automatically
+countable. Indeed for each neighbour $y$ of $x$,
+\[
+          (x-y)\cdot(x'-x)\le-|x'-x|^2/2 \qquad(x'\in X).
+\]
+Every strictly positive combination of the four vectors $x-y$
+therefore defines a linear functional uniquely maximised at $x$.
+The cones of such combinations have nonempty interiors and are
+pairwise disjoint for different $x$. Each contains a rational
+vector, so there are at most countably many such centres, each
+with only four neighbours. This is the full-rank case of the
+stratum estimate used in \cite[Sec.~1]{DavisBranch}.
+
+\section{A family of neighbours with a space-filling projection}
+\label{sec:example}
+
+We compare the hypotheses for one fixed choice of $U$ and $K$.
+In the notation of \cite[Theorem~25]{Kolpakov}, let $S_k$ consist
+of the ordered $k$-tuples of distinct neighbours of some point
+outside the closed exceptional set $F$. The point may have
+additional neighbours. A set admits $q_k$ parameters if countably
+many Lipschitz images of bounded subsets of $\R^{q_k}$ cover it.
+For $d=4$, $F=K$, $s=1$ and a bound of five classes, the terms
+$(k+1)s+q_k$ in that theorem require $q_2\le2$ and $q_3\le1$
+when both families are nonempty. We give an example in which each
+family requires at least four parameters and
+Theorem~\ref{thm:extend} applies.
+
+In $\R^2\oplus\R^2$, write $e_t=(\cos t,\sin t)$ and set
+\[
+ I=[0,.01],\qquad J=\{0\}\cup\{1/(100m):m\ge1,\ m\in\N\}.
+\]
+Let $D_2,D_3$ be the closed discs of radius $.002$ centred at
+$(.02,0)$ and $(.04,0)$. Choose a continuous surjection
+$(v_2,v_3):I\to D_2\times D_3$. For instance, on a rescaled
+Cantor set in $I$ use four disjoint subsequences of binary
+digits to cover a four-dimensional box containing the product.
+Project the two pairs of coordinates onto the respective discs
+by nearest-point projection and interpolate linearly across the
+gaps. This is continuous by uniform continuity on the Cantor set
+and convexity of the product.
+
+Put $s_0=.01$, $A=\sqrt{1-s_0^2}$,
+$B=\sqrt{1-4s_0^2}$, $C_j(t)=\sqrt{1-|v_j(t)|^2}$.
+For $t\in I$, $k\in J$ and $j=2,3$ define
+\[
+\begin{aligned}
+ x_*(t)&=(.4e_t,0),               & y_1(t)&=(-.6e_t,0),\\
+ x_k(t)&=((A-.6)e_t,s_0 e_k),    & y_j(t)&=((.4-C_j(t))e_t,v_j(t)),\\
+ && z_k(t)&=((A-.6-B)e_t,-s_0 e_k).
+\end{aligned}
+\]
+Take $U$ to be the set of all $x$'s, $K$ the set of all $y$'s
+and $z$'s, and $X=U\cup K$. The parameter sets are compact,
+including $k=0$, and the formulas are continuous. Thus both
+parts are compact and, being disjoint, relatively open in $X$.
+Their respective distances from $(.4e_0,0)$ and $(-.6e_0,0)$
+are below $.06$ pointwise, since
+$1-A\le s_0^2$, $1-C_j\le .042^2$, $A-B\le4s_0^2$ and
+$|e_t-e_0|\le .01$. In particular all mixed pairs $y_j(t),z_k(t')$
+have distance below $.12$. The differences of the $x_*(t)$
+span the first plane and those of the $x_k(t)$ at a fixed $t$
+span the second plane. The set has full affine dimension.
+
+For a fixed point of $K$, the squared distance to a point of
+a given $x$ family is maximised only at equal times. This follows
+from the opposite signs of the radial coefficients in the first
+plane and the constant second coordinate in each such family.
+At equal times $x_*$ is at distance one from all three $y$'s,
+and $x_k$ is at distance one from $y_1$. Also,
+\[
+ |x_k-z_l|^2=B^2+s_0^2|e_k+e_l|^2\le1
+\]
+with equality just for $k=l$. We have
+$|x_*-z_l|^2=(1-A+B)^2+s_0^2<1$ since
+$1-B>2s_0^2\ge2(1-A)$. For $j=2,3$,
+\[
+ |x_k-y_j|^2
+ =1+2(1-A)(1-C_j)-2s_0 e_k\cdot v_j<1,
+\]
+using $e_k\cdot v_j\ge .02\cos(.01)-.002>.017$.
+Hence $X$ has diameter one and the complete neighbour lists
+on $U$ are
+\[
+ N(x_*(t))=\{y_1(t),y_2(t),y_3(t)\},\qquad
+ N(x_k(t))=\{y_1(t),z_k(t)\}.
+\]
+
+The set $E_3$ consists of three compact arcs, since the direction
+of the first-plane coordinate recovers $t$ continuously.
+The ordered partner pairs form a compact family, given by
+finitely many continuous images of $I$ and $I\times J$.
+Either partner determines $t$. Each time gives countably many
+pairs, so $t$ is a common quotient as in \eqref{eq:local}, even
+though $y_1(t)$ has infinitely many partners. Theorem~\ref{thm:extend}
+applies with $p=3$, giving the threshold $4s+1$ for multiplicity $s$.
+
+On the other hand, $S_2$ contains all $(y_2(t),y_3(t))$,
+and $S_3$ contains all $(y_1(t),y_2(t),y_3(t))$. Projecting
+onto the second-plane coordinates of the last two entries gives
+a set containing $D_2\times D_3$ in each case. A Lipschitz
+image in $\R^4$ of a bounded subset of $\R^q$ with $q<4$
+has zero four-dimensional volume. Indeed, the subset can be
+covered by $O(\delta^{-q})$ cubes of side $\delta$, each
+contributing $O(\delta^4)$ to the outer volume of the image.
+Countably many such images still have zero volume.
+
+Thus the dimension and common quotient assumptions can hold
+when the Lipschitz bounds for the same extension fail. The
+relative theorems of \cite{DavisTwo,DavisBranch} require degree
+at most two outside $F$, which also fails for $F=K$.
+The whole set here has the elementary two-set cover $U,K$.
+One could also change the exceptional set. For instance, the
+points of degree at least three form just the two smooth compact
+arcs traced by $x_*$ and $y_1$, to which the length condition
+in \cite{DavisBranch} applies. Our example separates the
+hypotheses for a prescribed open set. It leaves open how to find
+appropriate sets and common quotients in an arbitrary compact
+diameter graph. The general four-dimensional Borsuk problem
+remains unresolved.
+
+\section*{Disclosure}
+
+Siyuan Li organised the research and set the goals and acceptance
+criteria. OpenAI Codex with GPT models developed the proofs, wrote
+the manuscript and conducted the internal reviews. There has been
+no independent human verification. We make no priority claim.
+
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}\raggedright
+
+\bibitem{B08}
+S.~A. Bogatyi, \emph{Finite-to-one maps},
+\href{https://doi.org/10.1016/j.topol.2007.07.011}{Topology and its Applications
+\textbf{155} (2008), 1876--1887}.
+
+\bibitem{DavisTwo}
+OpenAI Codex for Cinna Davis's project,
+\emph{Borsuk partitions with at most two diameter neighbours per point},
+research note in \texttt{solved-conjectures},
+\href{https://github.com/1337isnot1337/solved-conjectures/blob/9d85c50c47140c8bf979e4e0c52b977c426cbb2b/research/borsuk-four/two-neighbours.md}{\texttt{two-neighbours.md}, revision \texttt{9d85c50c}}.
+
+\bibitem{DavisBranch}
+OpenAI Codex for Cinna Davis's project,
+\emph{Extending a Borsuk cover across points of degree at most two},
+research note in \texttt{solved-conjectures},
+\href{https://github.com/1337isnot1337/solved-conjectures/blob/9d85c50c47140c8bf979e4e0c52b977c426cbb2b/research/borsuk-four/branch-locus.md}{\texttt{branch-locus.md}, revision \texttt{9d85c50c}}.
+
+\bibitem{Engelking}
+R.~Engelking, \emph{Dimension Theory}, North-Holland, Amsterdam,
+and PWN, Warsaw, 1978.
+
+\bibitem{G25}
+D.~Georgiou, Y.~Hattori, A.~Megaritis and F.~Sereti,
+\emph{A study on dimensions of continuous mappings},
+\href{https://doi.org/10.2478/tmmp-2025-0013}{Tatra Mountains Mathematical Publications
+\textbf{89} (2025), 143--164}.
+
+\bibitem{Kolpakov}
+A.~Kolpakov, \emph{Borsuk partitions, diameter chords and images
+of projective spaces},
+\href{https://hexagonmath.org/abs/2612.08201v3}{Hexagon 2612.08201v3}.
+
+\bibitem{K02}
+J.~Krzempek, \emph{Another approach to dimension of maps},
+Bulletin of the Polish Academy of Sciences. Mathematics
+\textbf{50} (2002), no.~2, 141--154.
+\href{https://www.academia.edu/30636442/Another_approach_to_dimension_of_maps}{Author's version}.
+
+\bibitem{K04}
+J.~Krzempek, \emph{Finite-to-one maps and dimension},
+\href{https://www.impan.pl/shop/publication/transaction/download/product/88482}{Fundamenta Mathematicae
+\textbf{182} (2004), 95--106}.
+
+\bibitem{Cantor}
+S.~Li, \emph{Cantor sets meeting products of separators with acyclic
+coordinate fibres},
+\href{https://github.com/SatoriYoukai/borsuk-cantor/blob/9ac25226340920f1725ede2ee9b5b33ec5647e06/main.pdf}{research note, revision \texttt{9ac25226}}.
+
+\end{thebibliography}
+\end{document}
